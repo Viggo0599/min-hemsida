@@ -1,11 +1,198 @@
 <!doctype html>
 <html lang="sv">
 <head>
-  <meta charset="utf-8">
-  <title>Min hemsida</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Viggos Golfshop</title>
+  <style>
+    :root { --bg:#0b1220; --card:#111a2e; --text:#e8eefc; --muted:#a9b6d4; --accent:#4da3ff; --line:#233253; }
+    *{ box-sizing:border-box; }
+    body{ margin:0; font-family:system-ui, Arial, sans-serif; background:linear-gradient(180deg,#070b14, #0b1220); color:var(--text); }
+    header{ position:sticky; top:0; backdrop-filter: blur(10px); background:rgba(11,18,32,.75); border-bottom:1px solid var(--line); }
+    .wrap{ max-width:1100px; margin:0 auto; padding:16px; }
+    .top{ display:flex; gap:12px; align-items:center; justify-content:space-between; }
+    .brand{ display:flex; gap:10px; align-items:center; }
+    .logo{ width:40px; height:40px; border-radius:12px; background:radial-gradient(circle at 30% 30%, #7dd3fc, #4da3ff 45%, #1d4ed8); }
+    .brand h1{ font-size:18px; margin:0; }
+    .pill{ border:1px solid var(--line); padding:8px 10px; border-radius:999px; color:var(--muted); display:flex; gap:10px; align-items:center; }
+    .pill input{ background:transparent; border:none; outline:none; color:var(--text); width:220px; }
+    .cartbtn{ border:1px solid var(--line); background:rgba(17,26,46,.7); color:var(--text); padding:10px 12px; border-radius:12px; cursor:pointer; }
+    .cartbtn:hover{ border-color:#33508a; }
+    main{ padding:24px 0 60px; }
+    .hero{ display:grid; grid-template-columns: 1.2fr .8fr; gap:16px; align-items:stretch; margin-top:10px; }
+    .heroCard{ background:rgba(17,26,46,.7); border:1px solid var(--line); border-radius:18px; padding:18px; }
+    .hero h2{ margin:0 0 8px; font-size:28px; }
+    .hero p{ margin:0 0 12px; color:var(--muted); line-height:1.4; }
+    .ctaRow{ display:flex; gap:10px; flex-wrap:wrap; }
+    .btn{ border:none; cursor:pointer; border-radius:12px; padding:10px 12px; font-weight:600; }
+    .btnPrimary{ background:var(--accent); color:#06121f; }
+    .btnGhost{ background:transparent; color:var(--text); border:1px solid var(--line); }
+    .grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; margin-top:18px; }
+    .card{ background:rgba(17,26,46,.7); border:1px solid var(--line); border-radius:18px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+    .img{ height:130px; border-radius:14px; background:linear-gradient(135deg, rgba(77,163,255,.25), rgba(125,211,252,.08)); border:1px solid rgba(35,50,83,.8); display:flex; align-items:flex-end; padding:10px; color:var(--muted); font-size:12px; }
+    .title{ font-weight:700; }
+    .meta{ color:var(--muted); font-size:13px; }
+    .row{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .price{ font-weight:800; }
+    .add{ background:#1b2a4a; border:1px solid #2b3f6d; color:var(--text); padding:10px 12px; border-radius:12px; cursor:pointer; }
+    .add:hover{ border-color:#4da3ff; }
+    .sectionTitle{ margin:26px 0 10px; font-size:18px; color:var(--text); }
+    .builder{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+    .panel{ background:rgba(17,26,46,.7); border:1px solid var(--line); border-radius:18px; padding:14px; }
+    label{ display:block; font-size:13px; color:var(--muted); margin:10px 0 6px; }
+    select{ width:100%; padding:10px; border-radius:12px; border:1px solid var(--line); background:#0b1220; color:var(--text); }
+    .summary{ border-top:1px dashed var(--line); margin-top:12px; padding-top:12px; color:var(--muted); }
+    footer{ border-top:1px solid var(--line); color:var(--muted); padding:18px 0; }
+    .small{ font-size:12px; }
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: 1fr; }
+      .builder{ grid-template-columns: 1fr; }
+      .pill input{ width:140px; }
+    }
+    /* Cart modal */
+    dialog{ border:none; border-radius:18px; padding:0; width:min(520px, 92vw); background:#0b1220; color:var(--text); border:1px solid var(--line); }
+    dialog::backdrop{ background:rgba(0,0,0,.55); }
+    .modalHead{ padding:14px 14px 10px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+    .modalBody{ padding:14px; }
+    .item{ display:flex; justify-content:space-between; gap:10px; padding:10px; border:1px solid var(--line); border-radius:14px; margin-bottom:10px; }
+    .item b{ display:block; }
+    .qty{ display:flex; gap:8px; align-items:center; }
+    .qty button{ width:28px; height:28px; border-radius:8px; border:1px solid var(--line); background:#111a2e; color:var(--text); cursor:pointer; }
+    .tot{ display:flex; justify-content:space-between; margin-top:12px; font-weight:800; }
+    .modalFoot{ padding:12px 14px; border-top:1px solid var(--line); display:flex; gap:10px; justify-content:flex-end; }
+  </style>
 </head>
 <body>
-  <h1>Hej! 👋</h1>
-  <p>Det här är min första hemsida.</p>
-</body>
-</html>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Viggos Golfshop</h1>
+          <div class="small" style="color:var(--muted)">Begagnade klubbor • Bygg din bag</div>
+        </div>
+      </div>
+
+      <div class="pill" title="Sök produkter">
+        🔎 <input id="search" placeholder="Sök: driver, putter..." />
+      </div>
+
+      <button class="cartbtn" id="openCart">🛒 Varukorg (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="heroCard">
+        <h2>Hitta din nästa klubba 🏌️‍♂️</h2>
+        <p>En enkel demo-webbshop. Du kan lägga produkter i varukorgen och bygga en golfbag steg för steg. (Ingen riktig betalning än.)</p>
+        <div class="ctaRow">
+          <button class="btn btnPrimary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shoppa nu</button>
+          <button class="btn btnGhost" onclick="document.getElementById('builder').scrollIntoView({behavior:'smooth'})">Bygg din bag</button>
+        </div>
+      </div>
+      <div class="heroCard">
+        <div class="sectionTitle" style="margin-top:0">Snabbinfo</div>
+        <ul style="margin:0; padding-left:18px; color:var(--muted); line-height:1.6">
+          <li>Begagnade klubbor (exempeldata)</li>
+          <li>Varukorg med antal + totalsumma</li>
+          <li>Bag-byggare med sammanfattning</li>
+        </ul>
+        <div class="summary">
+          Tips: Sen kan vi lägga till “produkter” med bilder och riktiga priser.
+        </div>
+      </div>
+    </section>
+
+    <h3 class="sectionTitle" id="shop">Produkter</h3>
+    <div class="grid" id="productGrid"></div>
+
+    <h3 class="sectionTitle" id="builder">Bygg din golfbag</h3>
+    <div class="builder">
+      <div class="panel">
+        <div class="title">Steg för steg</div>
+
+        <label for="step1">1) Välj typ</label>
+        <select id="step1">
+          <option value="">Välj…</option>
+          <option value="Driver">Driver</option>
+          <option value="Järnset">Järnset</option>
+          <option value="Wedge">Wedge</option>
+          <option value="Putter">Putter</option>
+        </select>
+
+        <label for="step2">2) Välj märke</label>
+        <select id="step2" disabled>
+          <option value="">Välj…</option>
+        </select>
+
+        <label for="step3">3) Välj skick</label>
+        <select id="step3" disabled>
+          <option value="">Välj…</option>
+          <option value="Som ny">Som ny</option>
+          <option value="Bra">Bra</option>
+          <option value="Okej">Okej</option>
+        </select>
+
+        <label for="step4">4) Budget</label>
+        <select id="step4" disabled>
+          <option value="">Välj…</option>
+          <option value="Under 500 kr">Under 500 kr</option>
+          <option value="500–1500 kr">500–1500 kr</option>
+          <option value="1500+ kr">1500+ kr</option>
+        </select>
+
+        <div class="ctaRow" style="margin-top:12px">
+          <button class="btn btnPrimary" id="addBuild" disabled>Lägg i varukorg</button>
+          <button class="btn btnGhost" id="resetBuild">Återställ</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="title">Din sammanfattning</div>
+        <div class="summary" id="buildSummary">Välj i stegen så fylls detta i.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div><b>Viggos Golfshop</b> • Demo-projekt</div>
+      <div class="small">Nästa steg kan vara fler produkter, riktiga bilder, och en “Kassa”-sida.</div>
+    </div>
+  </footer>
+
+  <dialog id="cartModal">
+    <div class="modalHead">
+      <div class="title">Varukorg</div>
+      <button class="cartbtn" id="closeCart">Stäng ✖</button>
+    </div>
+    <div class="modalBody" id="cartItems"></div>
+    <div class="modalBody">
+      <div class="tot"><span>Total</span><span id="cartTotal">0 kr</span></div>
+    </div>
+    <div class="modalFoot">
+      <button class="btn btnGhost" id="clearCart">Töm</button>
+      <button class="btn btnPrimary" onclick="alert('Det här är en demo 🙂')">Till kassan</button>
+    </div>
+  </dialog>
+
+  <script>
+    const products = [
+      { id:"d1", name:"Driver — Callaway Rogue", desc:"Styv skaft • 10.5° • Bra skick", price: 1499, tag:"Driver" },
+      { id:"i1", name:"Järnset — Titleist AP1 (5–P)", desc:"Standard length • Bra grepp", price: 2999, tag:"Järnset" },
+      { id:"w1", name:"Wedge — Cleveland 56°", desc:"Sand wedge • Okej skick", price: 599, tag:"Wedge" },
+      { id:"p1", name:"Putter — Odyssey White Hot", desc:"Klassiker • Som ny", price: 1299, tag:"Putter" },
+      { id:"b1", name:"Golfbag — Standbag", desc:"Lätt • Många fack", price: 899, tag:"Bag" },
+      { id:"g1", name:"Handsko (Höger)", desc:"Storlek M • Ny", price: 149, tag:"Tillbehör" },
+    ];
+
+    const cart = new Map(); // id -> {product, qty}
+
+    const grid = document.getElementById('productGrid');
+    const search = document.getElementById('search');
+    const cartCount = document.getElementById('cartCount');
+    const cartModal = document.getElementById('cartModal');
+    const cartItems = document.getElementById('cartItems');
+   
